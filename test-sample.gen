@@ -1,0 +1,79 @@
+// LuduScript 语法高亮测试文件
+// 这个文件用于测试各种语法元素的高亮效果
+
+// 变量声明
+num(player_level) { 10 }
+str(player_name) { "勇者" }
+bool(is_active) { true }
+
+// 复杂初始化块
+num(total_damage) {
+    num(base_damage) { 100 }
+    num(level_bonus) { player_level * 5 }
+    
+    if(player_level > 15) {
+        num(elite_bonus) { 50 }
+    } elif(player_level > 10) {
+        num(elite_bonus) { 25 }
+    } else() {
+        num(elite_bonus) { 0 }
+    }
+    
+    // 循环计算
+    for(i, 1, 3) {
+        num(base_damage) { base_damage + i * 2 }
+    }
+    
+    base_damage + level_bonus + elite_bonus
+}
+
+// 字符串拼接
+str(description) {
+    "玩家 " + player_name + " 等级: " + player_level + 
+    ", 总伤害: " + total_damage
+}
+
+// 对象创建
+obj("Player", 1001) {
+    str(name) { player_name }
+    num(level) { player_level }
+    num(damage) { total_damage }
+    bool(active) { is_active }
+    
+    // 对象内字段引用
+    str(status) {
+        if(active && level >= 10) {
+            "高级玩家"
+        } else {
+            "普通玩家"
+        }
+    }
+}
+
+// 测试各种操作符
+num(test_operators) {
+    num(a) { 10 }
+    num(b) { 3 }
+    
+    // 算术操作符
+    num(add_result) { a + b }
+    num(sub_result) { a - b }
+    num(mul_result) { a * b }
+    num(div_result) { a / b }
+    num(mod_result) { a % b }
+    
+    // 比较操作符
+    bool(eq_test) { a == b }
+    bool(ne_test) { a != b }
+    bool(gt_test) { a > b }
+    bool(lt_test) { a < b }
+    bool(ge_test) { a >= b }
+    bool(le_test) { a <= b }
+    
+    // 逻辑操作符
+    bool(and_test) { true && false }
+    bool(or_test) { true || false }
+    bool(not_test) { !true }
+    
+    add_result
+}

@@ -1,0 +1,47 @@
+{
+    "name": "luduscript-syntax-highlighting",
+    "displayName": "LuduScript Syntax Highlighting",
+    "description": "Syntax highlighting for LuduScript language with Lua-style highlighting",
+    "version": "1.0.0",
+    "publisher": "luduscript",
+    "engines": {
+        "vscode": "^1.74.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "luduscript",
+        "syntax",
+        "highlighting",
+        "game development"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "luduscript",
+                "aliases": [
+                    "LuduScript",
+                    "luduscript"
+                ],
+                "extensions": [
+                    ".gen",
+                    ".lud"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "luduscript",
+                "scopeName": "source.luduscript",
+                "path": "./syntaxes/luduscript.tmLanguage.json"
+            }
+        ]
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/your-username/luduscript-vscode-extension.git"
+    },
+    "license": "MIT"
+}
